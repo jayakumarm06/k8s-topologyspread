@@ -17,6 +17,7 @@ spec:
         purpose: ha
     spec:
       topologySpreadConstraints:
+      # Rule 1: strict spread across AZs
       - maxSkew: 2
         topologyKey: topology.kubernetes.io/zone
         whenUnsatisfiable: DoNotSchedule
@@ -24,6 +25,7 @@ spec:
           matchLabels:
               app: nginx
               purpose: ha
+      # Rule 2: preferred spread across nodes
       - maxSkew: 1
         topologyKey: kubernetes.io/hostname
         whenUnsatisfiable: ScheduleAnyway
